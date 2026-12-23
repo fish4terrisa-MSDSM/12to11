@@ -2217,12 +2217,11 @@ FindSupportedModifiers (int *pair_count_return)
 
       for (j = 0; j < length; ++j)
 	{
-	  /* Then, add length for each explicit modifier that wasn't
+	  /* Then, add one for each explicit modifier that wasn't
 	     already specified.  */
 
-	  if (mods[j] != DRM_FORMAT_MOD_INVALID
-	      && mods[j] != DRM_FORMAT_MOD_LINEAR)
-	    pair_count += length;
+	  if (mods[j] != DRM_FORMAT_MOD_INVALID)
+	    pair_count += 1;
 	}
 
       memcpy (all_formats[i].supported_modifiers, mods,
@@ -2276,7 +2275,7 @@ InitDrmFormats (void)
 	}
 
       /* Now add every supported explicit modifier.  */
-      for (j = 0; j < all_formats[i].n_supported_modifiers; ++i)
+      for (j = 0; j < all_formats[i].n_supported_modifiers; ++j)
 	{
 	  /* Ignore previously specified modifiers.  */
 
